@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
+<title>YTCR01 — Бриф монтажнику v13</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0;padding:0;background:#f5f5f5;color:#333;font-size:13px;line-height:1.6}
+.page{max-width:1300px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 4px;color:#1a1a1a}
+h2{font-size:15px;margin:24px 0 8px;padding:6px 0;border-bottom:2px solid #37474f;color:#37474f}
+.sub{color:#888;font-size:12px;margin-bottom:16px}
+.header-bar{background:#263238;color:#fff;padding:16px 24px;border-radius:8px;margin-bottom:20px}
+.header-bar h1{color:#fff;margin:0 0 4px}.header-bar .sub{color:#80cbc4;margin:0}
+
+/* Two-column layout */
+.row{display:flex;border-bottom:1px solid #e0e0e0;min-height:40px}
+.col-tc{flex:0 0 60px;padding:6px 8px;background:#eceff1;font-family:monospace;font-size:11px;color:#546e7a;font-weight:bold;border-right:1px solid #cfd8dc}
+.col-left{flex:1;padding:8px 12px;background:#fff;border-right:2px solid #cfd8dc;font-size:12.5px;line-height:1.7}
+.col-right{flex:0 0 380px;padding:8px 12px;background:#fafafa;font-size:12px;line-height:1.6}
+
+/* Row types */
+.row.insert{background:#e8f5e9}.row.insert .col-left{background:#e8f5e9}.row.insert .col-right{background:#e8f5e9}
+.ins-src{margin-top:6px;padding:6px 10px;background:#C8E6C9;border:1px solid #81C784;border-radius:4px;font-size:11px;line-height:1.5;color:#1B5E20}
+.ins-src code{background:#A5D6A7;padding:1px 4px;border-radius:2px;font-size:11px}
+.ins-src b{color:#2E7D32}
+.row.section-hdr .col-left{background:#37474f;color:#fff;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:5px 12px}
+.row.section-hdr .col-right{background:#37474f;color:#fff;font-weight:bold;font-size:12px;padding:5px 12px}
+.row.section-hdr .col-tc{background:#263238;color:#80cbc4}
+
+/* Tags */
+.tag{display:inline-block;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:3px;margin:2px 2px 2px 0;vertical-align:middle}
+.tag-audio{background:#E3F2FD;color:#1565C0;border:1px solid #90CAF9}
+.tag-color{background:#F3E5F5;color:#7B1FA2;border:1px solid #CE93D8}
+.tag-gfx{background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7}
+.tag-info{background:#E8EAF6;color:#283593;border:1px solid #9FA8DA}
+.tag-insert{background:#E0F2F1;color:#00695C;border:1px solid #80CBC4}
+.tag-cut{background:#FFEBEE;color:#C62828;border:1px solid #EF9A9A}
+
+/* Notes */
+.note{margin-top:6px;padding:6px 10px;border-radius:4px;font-size:11.5px;line-height:1.5}
+.note-task{background:#FFF3E0;border-left:3px solid #FF9800}
+.note-info{background:#E8EAF6;border-left:3px solid #5C6BC0}
+.note-comment{background:#FCE4EC;border-left:3px solid #E91E63}
+.note-done{background:#E8F5E9;border-left:3px solid #4CAF50}
+
+/* Highlight spans in transcript */
+.hl{background:#FFF9C4;padding:1px 3px;border-radius:2px}
+.hl-num{background:#E3F2FD;padding:1px 4px;border-radius:2px;font-weight:bold;color:#1565C0}
+.hl-speaker{color:#6A1B9A;font-weight:bold}
+.hl-emotion{background:#FCE4EC;padding:1px 3px;border-radius:2px}
+
+/* Sticky header */
+.hdr-row{display:flex;position:sticky;top:0;z-index:10;background:#263238;color:#fff;font-weight:bold;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.hdr-row div{padding:8px 12px}
+.hdr-tc{flex:0 0 60px;border-right:1px solid #455a64}
+.hdr-left{flex:1;border-right:2px solid #455a64}
+.hdr-right{flex:0 0 380px}
+
+/* Summary tables */
+table.summary{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+table.summary th{background:#455a64;color:#fff;padding:6px 10px;text-align:left;font-size:11px}
+table.summary td{padding:5px 10px;border-bottom:1px solid #e0e0e0}
+table.summary tr:nth-child(even){background:#f5f5f5}
+</style></head><body>
+<div class="page">
+
+<div style="position:sticky;top:0;z-index:100;background:#1a1a2e;border-bottom:2px solid #c6f135;padding:14px 28px;display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:20px">
+<div style="font-family:'Courier New',monospace;font-size:22px;font-weight:900;color:#c6f135;letter-spacing:3px">RYA.AE</div>
+<div style="font-size:16px;font-weight:300;color:#888;border-left:1px solid #333;padding-left:20px">YTCR01 &mdash; Editor Brief</div>
+</div>
+<div style="text-align:right;font-size:12px;line-height:1.6">
+<div style="color:#ccc">v13 &middot; 31 Mar 2026 03:56 Dubai (GMT+4)</div>
+<div>powered by <a href="https://rya.ae" target="_blank" style="color:#c6f135;text-decoration:none;font-weight:bold">RYA.AE</a></div>
+</div>
+</div>
+<div style="background:#252540;padding:10px 28px;margin-bottom:20px;font-size:13px;color:#888;display:flex;justify-content:space-between;align-items:center">
+<div><b style="color:#fff">Arty Dzis &mdash; How I Established My Life in Dubai</b> &middot; 17:45 &middot; Core Realty</div>
+<a href="https://romansergeevcom.github.io/ytcr-dna/" target="_blank" style="color:#c6f135;text-decoration:none;font-size:12px">YTCR Channel DNA &rarr;</a>
+</div>
+
+<!-- ===== SPEAKERS ===== -->
+<h2>Спикеры</h2>
+<table class="summary">
+<tr><th>Спикер</th><th>Кто</th><th>Плашка</th></tr>
+<tr><td><b>Arty Dzis (Speaker 1 / 3)</b></td><td>Ведущий, 2 локации (al_qudra + apartment)</td><td><span class="tag tag-gfx">НУЖНА</span> Arty Dzis &mdash; Dubai Real Estate Broker, Core Realty</td></tr>
+<tr><td><b>Emilia</b></td><td>Жена Арти, рассказывает вместе с ним</td><td><span class="tag tag-gfx">НУЖНА</span> Emilia &mdash; Arty's Wife</td></tr>
+<tr><td><b>Alexander (Speaker 5)</b></td><td>Основной инвестор Арти, 16+ units вместе</td><td><span class="tag tag-gfx">НУЖНА</span> Alexander &mdash; Arty's Core Investor</td></tr>
+<tr><td><b>Imadi Chetan</b></td><td>Indian fan, "Viral Star of Dubai Knowledge Park"</td><td>&mdash;</td></tr>
+<tr><td><b>Max</b></td><td>Партнёр по волейболу, привёл в Core Realty</td><td>&mdash;</td></tr>
+</table>
+
+<!-- ===== MAIN TWO-COLUMN BRIEF ===== -->
+<h2>Транскрипт + задачи</h2>
+
+<div class="hdr-row">
+<div class="hdr-tc">TC</div>
+<div class="hdr-left">Транскрипт</div>
+<div class="hdr-right">Задачи / Инфографика</div>
+</div>
+
+<!-- ==================== HOOK ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">0:00</div>
+<div class="col-left">HOOK</div>
+<div class="col-right">15 сек</div>
+</div>
+
+<div class="row">
+<div class="col-tc">0:00<br>&darr;<br>0:15</div>
+<div class="col-left">Oh my god damn I'm the king of this life! In Russia I would get caught already. And he asks me one question that changes my whole life. I think very nice point for Dubai is that you don't get stopped for nothing.</div>
+<div class="col-right"></div>
+</div>
+
+<!-- ==================== HOOK INSERTS ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">0:15</div>
+<div class="col-left">HOOK INSERTS (3 вставки)</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row insert">
+<div class="col-tc">0:15</div>
+<div class="col-left"><span class="tag tag-insert">ВСТАВКА #1</span> из <code>C5237.MP4</code> 0:30&ndash;0:38 (8.2s, apartment)<br>
+<i>&laquo;Totally hated the experience. Awful dry, hot weather. Absence of greenery. No fresh...&raquo;</i></div>
+<div class="col-right">Arty в квартире рассказывает — ненавидел Дубай на первых порах. Вырезка из длинного интервью.</div>
+</div>
+
+<div class="row insert">
+<div class="col-tc">0:23</div>
+<div class="col-left"><span class="tag tag-insert">ВСТАВКА #2</span> из <code>C5237.MP4</code> 10:28&ndash;10:30 (1.9s, apartment)<br>
+<i>&laquo;Real estate brokerage.&raquo;</i></div>
+<div class="col-right">Тот же клип, позже. Arty коротко говорит &laquo;real estate brokerage&raquo; &mdash; панч-фраза.</div>
+</div>
+
+<div class="row insert">
+<div class="col-tc">0:25</div>
+<div class="col-left"><span class="tag tag-insert">ВСТАВКА #3</span> из <code>C5187.MP4</code> 0:23&ndash;0:35 (11.7s, volleyball)<br>
+<i>&laquo;If you want to buy any real estate projects in JVC, you can contact him. He is a great man and I love him. Thank you so much. Viral star!&raquo;</i></div>
+<div class="col-right">Imadi Chetan спонтанно подходит к Arty на волейболе и рекомендует его на камеру.
+</div>
+</div>
+
+<!-- ==================== MAIN: INTRO ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">0:37</div>
+<div class="col-left">MAIN &mdash; Intro: переезд в Дубай</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">0:37<br>&darr;<br>1:00</div>
+<div class="col-left">Not just how I moved here, but what were the first steps to survive? How did I establish later on? What type of job, what type of strategy I used to obtain new clients? How I gained trust of my clients and investors? And most importantly, how to build my own success based on the success of my clients. And the people I worked with here in Dubai.</div>
+<div class="col-right">
+<div class="note note-task"><span class="tag tag-gfx">ПЛАШКА</span> <b>Arty Dzis &mdash; Dubai Real Estate Broker, Core Realty</b></div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">1:00<br>&darr;<br>1:20</div>
+<div class="col-left">Okay, <span class="hl">2021</span> was the first time when I encountered Dubai. Totally hated the experience. Awful. Dry, hot weather. Absence of greenery. No fresh water.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Текст на экране: <b>"2021 &mdash; первый раз в Дубае"</b></div>
+<div class="note note-comment">Editor: &laquo;есть клёвые кадры, где у Бурж Халифы он ездит&raquo; &mdash; рассмотреть как B-roll сюда</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">1:20<br>&darr;<br>1:55</div>
+<div class="col-left">Super expensive. The company rented us an apartment <span class="hl-num">$3,000 plus for a studio in JLT</span>. At that moment, I'm like, shit, how people even survive here with these prices? So all those things present in my life, I'm still not established. Like I'm already getting a pretty good salary, but I hate the experience of living here. My CEO is constantly approaching me. RT, you move in, we'll increase the salary. Just please be closer to clients. I was constantly rejecting that.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Показать цену на экране: <b>"$3,000+/мес за студию в JLT"</b></div>
+<div class="note note-task"><span class="tag tag-audio">КАНАЛ 2</span> Проверить &mdash; не во всех футажах звук в обоих каналах. Скопировать где нет.</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">1:55<br>&darr;<br>2:22</div>
+<div class="col-left">And since I was already opening a branch company in Dubai, that was the first time I was considering moving to Dubai. Not because I was choosing, but because I had to. That really helped me. Because I didn't have that back-thought of not going. Like I didn't have a choice. It was the only country I could go to. A year in, working in my software company, I'm getting <span class="hl-num">20 to 25K per month</span>. Which is considered to be a pretty okay salary. It's not something too much, but it's definitely above average.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Зарплата: <b>"20&ndash;25K AED/мес"</b> (~$5.5&ndash;6.8K USD)</div>
+</div>
+</div>
+
+<!-- ==================== MAIN: PALM JUMEIRAH ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">2:22</div>
+<div class="col-left">MAIN &mdash; Palm Jumeirah, жизнь в роскоши</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">2:22<br>&darr;<br>2:55</div>
+<div class="col-left">I was getting established on the ground. I rented myself an apartment. It was <span class="hl">Palm Jumeirah</span>. I never thought I can live surrounded with such luxury, having a view of the water and marine life. People were parking their expensive yachts just outside my balcony. I'm like, okay, that is something I want to reach.</div>
+<div class="col-right">
+<div class="note note-task"><span class="tag tag-color">LUT</span> <b>Пересвет!</b> Apartment сцена (другая локация). Попробовать другой LUT.</div>
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Карта/пин: <b>"Palm Jumeirah"</b></div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">2:55<br>&darr;<br>3:30</div>
+<div class="col-left">Eventually when I got to know Dubai a bit more, I settled in. I got a car, driving license, Emirates ID, annual rental. When I could freely breathe, I started enjoying it a bit more. Then I found some hobbies. <span class="hl">Volleyball and jeeping in the dunes.</span> And that's when my life actually started delivering pleasure to me.</div>
+<div class="col-right">
+<div class="note note-comment"><span class="tag tag-audio">ЗВУК</span> Звук птиц на верблюдах &mdash; <b>странно, обратить внимание</b></div>
+</div>
+</div>
+
+<!-- ==================== MAIN: VOLLEYBALL & ALEX ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">3:30</div>
+<div class="col-left">MAIN &mdash; Волейбол, Alex, инвестиции</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">3:30<br>&darr;<br>4:12</div>
+<div class="col-left">All right, so when I just moved to Dubai, I discovered a hobby. I like playing beach volleyball. And I met these guys. And then eventually <span class="hl">I even met Alex</span>.</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">4:12<br>&darr;<br>5:02</div>
+<div class="col-left">He's my core investor right now. So he was observing me, not just as a specialist. He was observing me as a human being. Like how I was positioning myself, how I was reacting to different situations. So that played a huge role in my life. Eventually <span class="hl-num">we bought 15 or 16 units together</span>. Only this month, we are having <span class="hl-num">three transactions</span> with that guy. Me and my partner, we decided that the best course for me would be to join a very strong agency. And there were several &mdash; FAM properties, Metropolitan, AX Capital. What happened at this point is that Max is my partner from volleyball.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>"15&ndash;16 units together"</b> &mdash; число сделок с Alex на экране</div>
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>"3 transactions this month"</b></div>
+</div>
+</div>
+
+<!-- ALEX INSERT -->
+<div class="row insert">
+<div class="col-tc">5:02</div>
+<div class="col-left"><span class="tag tag-insert">ВСТАВКА #4</span> из <code>C5192.MP4</code> 0:19&ndash;0:31 (11.5s, volleyball)<br>
+<i>&laquo;Да, я встретил его на корте. На волейболной корте. Это было 3 года назад.&raquo;</i></div>
+<div class="col-right">Alex на камеру после игры. Интервьюер спрашивает &laquo;помнишь когда встретил Арсена?&raquo;, Alex отвечает. Оба видны в кадре.
+<div class="note note-task"><span class="tag tag-gfx">LOWER THIRD</span> Alexander &mdash; Arty's Core Investor</div></div>
+</div>
+
+<!-- ==================== MAIN: CORE REALTY ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">5:13</div>
+<div class="col-left">MAIN &mdash; Core Realty, Max, комиссия</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">5:13<br>&darr;<br>5:55</div>
+<div class="col-left">He said, look, you have your own deals. Why don't you close them in other companies? So I'm like, yeah, why not? I found out that some companies are willing to pay <span class="hl-num">80 or even 90% of the commission</span> back if I close to them. So I had a couple of deals closed there. And then Max just introduced me to Core Realty. Like, hey, there is a nice broker community. They're on the Dubai market since 2022. You can completely trust them. Why don't you close with them? They give <span class="hl-num">100% of the commission</span> back. I'm like, what?! But since it was Max, my close friend, I didn't have any doubt. I just came in, signed everything. And started working.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Сравнение комиссий:<br><b>Другие: 80&ndash;90%</b><br><b>Core Realty: 100%</b></div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">5:55<br>&darr;<br>6:24</div>
+<div class="col-left">9 a.m. you have to be at work. You work until 6:30 p.m. But I hardly left at 6:30. I always left like 8 to 9 p.m. And you always have to call, call, call. Okay, today <span class="hl-num">50 calls minimum</span>. And I hate that type of work. It just doesn't work. It's a low conversion.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>"50 cold calls/day"</b> с иконкой телефона, перечёркнуто &mdash; "low conversion"</div>
+</div>
+</div>
+
+<!-- MAX INSERT -->
+<div class="row insert">
+<div class="col-tc">6:24</div>
+<div class="col-left"><span class="tag tag-insert">ВСТАВКА #5</span> из <code>C5116.MP4</code> 0:34&ndash;0:35 (1.6s, volleyball)<br>
+<i>&laquo;Макс, лови!&raquo;</i></div>
+<div class="col-right">Arty кидает мяч Max на площадке. Быстрый punch-кадр, 1.6 сек.</div>
+</div>
+
+<!-- ==================== MAIN: NETWORKING ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">6:25</div>
+<div class="col-left">MAIN &mdash; Networking, подход к клиентам</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">6:25<br>&darr;<br>7:00</div>
+<div class="col-left">My best results come from networking. Communities like volleyball, paddle, just networking with other brokers. Not like just calling, calling, and calling. When I meet new people, it really depends what I expect from them. If it's a lead, like if it's something connected to work &mdash; well, of course, I'm going to be working from a work point of view. Taking into account a <span class="hl">win-win strategy</span>. First of all, I'm thinking, what can I give to him? What value can I deliver to make this person actually say, yeah, I like that.</div>
+<div class="col-right">
+<div class="note note-task"><span class="tag tag-insert">B-ROLL</span> Кадры Core Realty + Arty в офисе (если есть footage)</div>
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Схема: <b>"Networking &gt; Cold Calls"</b> &mdash; два подхода в сравнении</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">7:00<br>&darr;<br>7:20</div>
+<div class="col-left">That gives me more than 10 other brokers on the market who are just resending the brochures. But if we're talking about communities connected to my hobbies, I don't think of values or what I can give. <span class="hl-emotion">I'm just being myself. That's the only secret.</span></div>
+<div class="col-right"></div>
+</div>
+
+<!-- ==================== MAIN: WIFE TESTIMONIAL ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">7:20</div>
+<div class="col-left">MAIN &mdash; Testimonial (Эмилия + жена)</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">7:20<br>&darr;<br>7:55</div>
+<div class="col-left"><span class="hl-speaker">[Эмилия]:</span> I feel like he's putting all of himself there. This is so cool. I know some brokers in Dubai myself. I had to deal with this before I met Artem. And <span class="hl-emotion">Artem just broke all my stereotypes</span>. I never thought that the broker could be so nice. But really caring so much about the customer. Really. That's why all of Artem's clients, once they start, they never finish. They would never find a better broker.</div>
+<div class="col-right">
+<div class="note note-task"><span class="tag tag-gfx">LOWER THIRD</span> Emilia &mdash; Arty's Wife</div>
+</div>
+</div>
+
+<!-- ==================== MAIN: KING OF THIS LIFE ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">7:55</div>
+<div class="col-left">MAIN &mdash; "King of this life", Northline deal</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">7:55<br>&darr;<br>8:20</div>
+<div class="col-left">You know, people say, oh, the view, I already forgot about it. Like we live here, it's every day there. No way. Every day I wake up, I take my coffee. I'm like, <span class="hl-emotion">God damn, I'm the king of this life.</span></div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">8:20<br>&darr;<br>8:50</div>
+<div class="col-left">What can I say about my approach to earning the clients, to earning money for my clients? What makes them stick to me, to work with me over and over again? So <span class="hl">Northline by Miras</span>, it's an off-plan project, meaning that there is only land. Nothing built. The developer is just selling us renders, brochures, and whatever is going to be there, built within three, four years.</div>
+<div class="col-right">
+<div class="note note-task"><span class="tag tag-audio">КАНАЛ 2</span> Apartment scene &mdash; скопировать звук во 2-й канал</div>
+</div>
+</div>
+
+<!-- ==================== MAIN: THE DEAL ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">8:50</div>
+<div class="col-left">MAIN &mdash; Сделка: 500 units, вопрос Alex</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">8:50<br>&darr;<br>9:20</div>
+<div class="col-left">Now, at that point, I was still just learning how to be an expert on the market. And I offer Alex, my core investor, a one bedroom for <span class="hl-num">2.2 million</span> that will be constructed in four years. And why I did it is because there are, let's say like <span class="hl-num">500 units</span> to be sold out. And there are <span class="hl-num">4,000 EOIs</span>. So 4,000 people wanting to buy an apartment in this project where only 500 units. And I'm like, wow, if there is such a demand, then it's a good project.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>Воронка спроса:</b><br>4,000 покупателей &rarr; 500 квартир<br>Ratio: <b>8:1</b><br>Визуал: силуэты людей сужаются к дверям</div>
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Цена на экране: <b>AED 2,200,000</b> (~$600K)</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">9:20<br>&darr;<br>9:50</div>
+<div class="col-left">But 2.2 million, remember this number. We already submitted an EOI <span class="hl-num">50,000</span>. It's day of launch. The representative calls me and says, Arty, I can allocate you a very good unit. 2.2 million, good view, high floor. I call Alex immediately to get his confirmation. And <span class="hl-emotion">he asks me one question that changes my whole life</span>.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Цифра: <b>"EOI: AED 50,000"</b> (задаток)</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">9:50<br>&darr;<br>10:20</div>
+<div class="col-left"><span class="hl-emotion">"Who are we going to sell it to?"</span> And at this moment, I have no answer. Because something that was launched before is right now selling for <span class="hl-num">1.9</span>, same size. And I'm like, okay, so three, four years, maybe 2.2. But we're buying at 2.2 and want to earn. So we need to sell <span class="hl-num">2.4, 2.5</span>. Because there's also a <span class="hl-num">land department fee of 4%</span> that we pay on top. So our original price is actually higher. And the more I analyzed, the less I liked investing in off-plan.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>Сравнение цен:</b><br>Покупка: AED 2.2M<br>Рынок сейчас: AED 1.9M (такой же размер!)<br>+ 4% DLD fee = реальная цена выше<br>Нужно продать за 2.4&ndash;2.5M чтобы заработать<br><b>&rarr; Не сходится</b></div>
+</div>
+</div>
+
+<!-- ==================== MAIN: ROI STRATEGY ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">10:20</div>
+<div class="col-left">MAIN &mdash; Стратегия ROI: buy &rarr; renovate &rarr; resell</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">10:20<br>&darr;<br>11:00</div>
+<div class="col-left">This is amazing because after renovation, you can generate <span class="hl-num">11 or even 12% net ROI</span> with the highest rent. But then you can resell it to someone else who's looking to invest in Dubai and get <span class="hl-num">8% ROI</span>. We can do that converting these from 12 to 8. So we are getting 12% ROI net. Let's say we put a price so that the new buyer starts earning 8% net ROI. And this conversion of these 3, 4%, it totals up in <span class="hl-num">25 to 35% net ROI on resale</span>.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>Схема стратегии ROI:</b><br>
+1. Купить старый офис<br>
+2. Ремонт<br>
+3. Сдать в аренду: <b>12% net ROI</b><br>
+4. Продать (покупатель получает <b>8%</b>)<br>
+5. Твой доход: <b>25&ndash;35% net ROI</b><br>
+Визуал: flowchart со стрелками, каждый шаг &mdash; иконка</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">11:00<br>&darr;<br>11:20</div>
+<div class="col-left">So here we reach a strategy where we can buy an old office, renovate it, rent it out, and resell all within <span class="hl-num">one year or even less</span>, and gain 25 or 30% net ROI. So I start seeing these numbers. I start working with Ivan. I sell <span class="hl-num">6 or 7 offices</span> of his own.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Timeline: <b>"&lt;1 год"</b> &mdash; весь цикл от покупки до продажи</div>
+</div>
+</div>
+
+<!-- ==================== MAIN: IVAN, QUALITY ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">11:20</div>
+<div class="col-left">MAIN &mdash; Ivan, свой путь, quality over quantity</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">11:20<br>&darr;<br>12:00</div>
+<div class="col-left">And then Ivan decides to open his own agency and starts making it a business for himself. Unfortunately, we spread our ways. I'm really grateful to him for this route, the path that he showed me. We're in very good friendship relations. But I'm doing it myself now with my own partner. In my approach, I decided not to work with multiple clients. I decided to work with only selected clients. But then we buy, we sell, we rent, we buy again, we sell again. And I earn commission constantly with the same people. <span class="hl">It's more about quality than quantity.</span></div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Текст на экране: <b>"Quality &gt; Quantity"</b></div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">12:00<br>&darr;<br>12:25</div>
+<div class="col-left">Interesting when you get established in Dubai real estate market, you understand that it's not that big. Yes, we do have around <span class="hl-num">20,000 plus licensed brokers</span>. And there are around <span class="hl-num">75,000&ndash;80,000 brokers</span> in total without licenses. People who identify themselves as brokers. But anyway, the market is much less when you contact the proper people and look for those gems.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>Рынок брокеров Дубая:</b><br>20K+ с лицензией<br>75&ndash;80K всего (без лицензий)<br>Визуал: две цифры, pie chart или bar</div>
+</div>
+</div>
+
+<!-- ==================== MAIN: AL QUDRA ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">12:25</div>
+<div class="col-left">MAIN &mdash; Al Qudra Lakes, отдых</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">12:25<br>&darr;<br>13:00</div>
+<div class="col-left">When I get completely tired of the concrete and glass within the urban city of Dubai, <span class="hl">I find peace here</span>. It's a natural gateway for me, <span class="hl">Al-Qudra Lakes</span>. It's actually just plain desert where we're standing right now. And this is a great place for camping. It's never restricted. Even once I was doing camping, a police car was coming by. They stopped just to ask me, how am I doing?</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Карта/пин: <b>"Al Qudra Lakes"</b></div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">13:00<br>&darr;<br>13:15</div>
+<div class="col-left">I, to be honest, got scared at first because, well, I'm a citizen of Russia initially. My mindset is that if a police car stops, nothing good is going to happen. But here, they stop, they ask you how you are.</div>
+<div class="col-right">
+<div class="note note-task"><span class="tag tag-color">ЦВЕТОКОР</span> Al Qudra scene &mdash; <b>проверить цветокоррекцию</b></div>
+</div>
+</div>
+
+<!-- ==================== MAIN: GEOPOLITICS ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">13:15</div>
+<div class="col-left">MAIN &mdash; Геополитика: Qatar, инвестиции, безопасность</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">13:15<br>&darr;<br>13:50</div>
+<div class="col-left">Yeah, long story short, I received a question from my colleague in one of the internal chats. She has an <span class="hl">Israeli client</span> who's asking, hey, I'm a bit scared of investing in Dubai because, what if they take away my ownership rights? What do you think about the <span class="hl">conflict between Qatar and UAE in 2017</span>? I'm like, what conflict? So I went researching, found out that there was one and it actually lasted till <span class="hl-num">2021</span>. And even the citizens of Qatar were asked to leave the country of UAE.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>Карта + Timeline:</b><br>UAE &harr; Qatar<br>2017: конфликт начался<br>2021: восстановлен<br>Иконка дома: <b>"Собственность не тронута"</b></div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">13:50<br>&darr;<br>14:20</div>
+<div class="col-left">But even during this time, there weren't any massive cases of taking away the property of those people. So this gives us an idea of the position, the strategic thinking of supreme leaders of our country. They're always thinking about the future. They have a plan.</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">14:20<br>&darr;<br>14:50</div>
+<div class="col-left">So point being is that even though there are conflicts, if the country has a clear structure, clear planning up ahead and <span class="hl">scarcity of real estate properties</span>, then the prices will grow. Even in Dubai, before the conflict started and impacting in whatever way it's impacting right now, people are constantly asking, <span class="hl-emotion">is Dubai a bubble?</span> Like the prices have been growing consecutively for like <span class="hl-num">five years</span> now.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>"5 лет роста подряд"</b> &mdash; стрелка вверх с годами 2020&rarr;2025</div>
+</div>
+</div>
+
+<!-- ==================== MAIN: COVID & BUBBLE ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">14:50</div>
+<div class="col-left">MAIN &mdash; COVID, "пузырь", восстановление Дубая</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">14:50<br>&darr;<br>15:30</div>
+<div class="col-left">And I won't be investing because now we're at the all time market high. So I'll just wait. But the same thing we heard in <span class="hl-num">2020</span>, when COVID broke out, people started saying, oh, the market is going to shut down. I'm going to wait for 2022 or 2023. Then 2022, 2023, <span class="hl">Dubai was the first country to recover</span> so fast after COVID. The prices were skyrocketing.</div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> <b>График цен недвижимости Дубая:</b><br>2019: стабильно<br>2020: падение (COVID)<br>2021&ndash;2025: крутой рост<br>Речевые пузыри: &laquo;Пузырь!&raquo; &laquo;Подождём!&raquo; &mdash; лопаются, а цена растёт</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-tc">15:30<br>&darr;<br>16:00</div>
+<div class="col-left">Now the same people are saying, now we are in a bubble. Now we have to wait for two more years to see where it ends up. So, you know, <span class="hl-emotion">you have to act fast</span>. In every situation, you can find good opportunities. Only people who know how to generate business for themselves can survive in such conditions.</div>
+<div class="col-right"></div>
+</div>
+
+<!-- ==================== MAIN: ENDING ==================== -->
+<div class="row section-hdr">
+<div class="col-tc">16:00</div>
+<div class="col-left">MAIN &mdash; Финал: вера в себя</div>
+<div class="col-right"></div>
+</div>
+
+<div class="row">
+<div class="col-tc">16:00<br>&darr;<br>17:45</div>
+<div class="col-left">My piece of advice is just to believe in yourself. Try something. We're living in an era when you can use your <span class="hl">YouTube, Instagram, TikTok</span>. If you do some actions, you will get some results. People just don't want to do that. Or they're scared that if they start doing it, they won't have any result and then they will end up without an income. <span class="hl-emotion">A little bit of faith in yourself. That's what I would say will help people just end up where I am.</span></div>
+<div class="col-right">
+<div class="note note-info"><span class="tag tag-info">ИНФОГРАФИКА</span> Финальный слайд/текст: <b>"A little bit of faith in yourself"</b></div>
+</div>
+</div>
+
+<!-- ===== SUMMARY: ALL INSERTS ===== -->
+<h2>Все вставки (откуда и куда)</h2>
+<table class="summary">
+<tr><th>#</th><th>ID</th><th>На таймлайне</th><th>Исходник</th><th>TC в исходнике</th><th>Длит.</th><th>Сцена</th><th>Что в кадре</th></tr>
+<tr style="background:#e8f5e9"><td>1</td><td>ins_h01</td><td>0:15&rarr;0:23</td><td><code>C5237.MP4</code></td><td>0:30&ndash;0:38</td><td>8.2s</td><td>apartment</td><td>Arty рассказывает: ненавидел Дубай, жара, дорого</td></tr>
+<tr style="background:#e8f5e9"><td>2</td><td>ins_h02</td><td>0:23&rarr;0:25</td><td><code>C5237.MP4</code></td><td>10:28&ndash;10:30</td><td>1.9s</td><td>apartment</td><td>Arty: "real estate brokerage" / "shut down the camera!"</td></tr>
+<tr style="background:#e8f5e9"><td>3</td><td>ins_h03</td><td>0:25&rarr;0:37</td><td><code>C5187.MP4</code></td><td>0:23&ndash;0:35</td><td>11.7s</td><td>volleyball</td><td>Imadi Chetan спонтанно рекомендует Arty на камеру</td></tr>
+<tr style="background:#e8f5e9"><td>4</td><td>ins_alex</td><td>5:02&rarr;5:13</td><td><code>C5192.MP4</code></td><td>0:19&ndash;0:31</td><td>11.5s</td><td>volleyball</td><td>Alex на камеру: "встретил его на волейболной корте, 3 года назад"</td></tr>
+<tr style="background:#e8f5e9"><td>5</td><td>ins_max</td><td>6:24&rarr;6:25</td><td><code>C5116.MP4</code></td><td>0:34&ndash;0:35</td><td>1.6s</td><td>volleyball</td><td>Arty кидает мяч: "Макс, лови!"</td></tr>
+</table>
+<p style="font-size:11px;color:#78909c;margin-top:4px"><b>Основное видео:</b> <code>YTCR1_v1_Arty_Dzis.mp4</code> (17:09, смонтировано из apartment + al_qudra_lake + drive_home сцен). Вставки взяты из отдельных исходников (volleyball, apartment).</p>
+
+<!-- ===== SUMMARY: ALL INFOGRAPHICS ===== -->
+<h2>Все инфографики (сводка)</h2>
+<table class="summary">
+<tr><th>#</th><th>TC</th><th>Что показать</th><th>Тип</th></tr>
+<tr><td>1</td><td>~1:05</td><td><b>"2021 &mdash; первый раз в Дубае"</b></td><td>Текст</td></tr>
+<tr><td>2</td><td>~1:30</td><td><b>"$3,000+/мес за студию в JLT"</b></td><td>Цена</td></tr>
+<tr><td>3</td><td>~2:10</td><td><b>"20&ndash;25K AED/мес" (~$5.5&ndash;6.8K)</b></td><td>Цена</td></tr>
+<tr><td>4</td><td>~2:30</td><td><b>"Palm Jumeirah"</b> &mdash; карта/пин</td><td>Локация</td></tr>
+<tr><td>5</td><td>~4:25</td><td><b>"15&ndash;16 units together"</b> + <b>"3 transactions this month"</b></td><td>Числа</td></tr>
+<tr><td>6</td><td>~5:30</td><td><b>Комиссии: 80&ndash;90% vs Core Realty 100%</b></td><td>Сравнение</td></tr>
+<tr><td>7</td><td>~6:10</td><td><b>"50 cold calls/day"</b> — low conversion</td><td>Числа</td></tr>
+<tr><td>8</td><td>~6:40</td><td><b>"Networking &gt; Cold Calls"</b></td><td>Схема</td></tr>
+<tr><td>9</td><td>~9:00</td><td><b>Воронка: 4,000 покупателей &rarr; 500 units (8:1)</b></td><td>Диаграмма</td></tr>
+<tr><td>10</td><td>~9:10</td><td><b>"AED 2,200,000"</b> (~$600K)</td><td>Цена</td></tr>
+<tr><td>11</td><td>~9:30</td><td><b>"EOI: AED 50,000"</b></td><td>Цена</td></tr>
+<tr><td>12</td><td>~9:50</td><td><b>Сравнение цен: 2.2M покупка vs 1.9M рынок + 4% DLD</b></td><td>Таблица</td></tr>
+<tr><td>13</td><td>~10:30</td><td><b>ROI flowchart: Buy&rarr;Renovate&rarr;Rent 12%&rarr;Resell(8%)=25&ndash;35%</b></td><td>Схема</td></tr>
+<tr><td>14</td><td>~11:05</td><td><b>"&lt;1 год"</b> &mdash; цикл buy-to-sell</td><td>Текст</td></tr>
+<tr><td>15</td><td>~11:50</td><td><b>"Quality &gt; Quantity"</b></td><td>Текст</td></tr>
+<tr><td>16</td><td>~12:10</td><td><b>20K+ licensed / 75&ndash;80K total brokers</b></td><td>Диаграмма</td></tr>
+<tr><td>17</td><td>~12:30</td><td><b>"Al Qudra Lakes"</b> &mdash; карта/пин</td><td>Локация</td></tr>
+<tr><td>18</td><td>~13:30</td><td><b>Карта UAE-Qatar + Timeline 2017&ndash;2021</b></td><td>Карта</td></tr>
+<tr><td>19</td><td>~14:30</td><td><b>"5 лет роста подряд"</b> 2020&rarr;2025</td><td>Текст</td></tr>
+<tr><td>20</td><td>~15:00</td><td><b>График цен: COVID dip &rarr; recovery &rarr; рост</b></td><td>График</td></tr>
+<tr><td>21</td><td>~16:30</td><td><b>"A little bit of faith in yourself"</b></td><td>Текст</td></tr>
+</table>
+
+<!-- ===== SUMMARY: TECH TASKS ===== -->
+<h2>Технические задачи (сводка)</h2>
+<table class="summary">
+<tr><th>#</th><th>Задача</th><th>Где</th><th>Приоритет</th></tr>
+<tr><td>1</td><td><span class="tag tag-audio">ЗВУК</span> Скопировать аудио во 2-й канал</td><td>Весь проект + @~8:50 apartment</td><td style="color:#c62828"><b>HIGH</b></td></tr>
+<tr><td>2</td><td><span class="tag tag-color">LUT</span> Пересвет в apartment scene</td><td>@~2:22 (другая локация)</td><td style="color:#c62828"><b>HIGH</b></td></tr>
+<tr><td>3</td><td><span class="tag tag-color">ЦВЕТ</span> Проверить цветокор Al Qudra</td><td>@~13:00</td><td style="color:#E65100"><b>MED</b></td></tr>
+<tr><td>4</td><td><span class="tag tag-gfx">ПЛАШКА</span> Arty Dzis &mdash; Dubai RE Broker, Core Realty</td><td>@0:37 (Intro)</td><td style="color:#E65100"><b>MED</b></td></tr>
+<tr><td>5</td><td><span class="tag tag-gfx">LOWER THIRD</span> Emilia &mdash; Arty's Wife</td><td>@~7:20</td><td style="color:#E65100"><b>MED</b></td></tr>
+<tr><td>6</td><td><span class="tag tag-gfx">LOWER THIRD</span> Alexander &mdash; Arty's Core Investor</td><td>@5:02</td><td style="color:#E65100"><b>MED</b></td></tr>
+<tr><td>8</td><td><span class="tag tag-audio">ЗВУК</span> Звук птиц на верблюдах &mdash; странно</td><td>@~3:30</td><td style="color:#546e7a">NOTE</td></tr>
+<tr><td>9</td><td><span class="tag tag-insert">B-ROLL</span> Кадры Core Realty + Arty</td><td>@~6:25</td><td style="color:#546e7a">LOW</td></tr>
+<tr><td>10</td><td><span class="tag tag-insert">B-ROLL</span> Burj Khalifa driving footage</td><td>@~1:10</td><td style="color:#546e7a">LOW</td></tr>
+</table>
+
+<div style="background:#1a1a2e;margin-top:32px;padding:32px 28px;text-align:center;color:#888;font-size:14px;line-height:1.8;border-top:2px solid #c6f135">
+<div style="margin-bottom:12px">powered by <a href="https://rya.ae" target="_blank" style="color:#c6f135;text-decoration:none;font-weight:bold;font-family:'Courier New',monospace;font-size:16px;letter-spacing:2px">RYA.AE</a></div>
+<div style="color:#fff">Roman Sergeev &middot; Producer</div>
+<div style="display:flex;justify-content:center;gap:16px;font-size:13px;margin-top:4px">
+<a href="https://t.me/romansergeev" style="color:#c6f135;text-decoration:none">Telegram</a> &middot;
+<a href="https://wa.me/971569399953" style="color:#c6f135;text-decoration:none">WhatsApp</a> &middot;
+<a href="mailto:rs@rya.ae" style="color:#c6f135;text-decoration:none">rs@rya.ae</a>
+</div>
+</div>
+
+</div>
+</body></html>
